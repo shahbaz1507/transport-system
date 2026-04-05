@@ -7,7 +7,7 @@
     <h1 class="text-2xl font-bold text-slate-900">Fuel logs</h1>
     <div class="flex flex-wrap gap-2">
       <a href="{{ url_for('main.fuel_monthly') }}" class="inline-flex justify-center rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Monthly summary</a>
-      <a href="{{ url_for('main.fuel_new') }}" class="inline-flex justify-center rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Record fuel</a>
+      <a href="{{ url_for('main.fuel_new') }}" class="inline-flex justify-center rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900">Record fuel</a>
     </div>
   </div>
   <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -32,7 +32,7 @@
             <td class="px-4 py-3">{{ money(log.cost) }}</td>
             <td class="px-4 py-3 text-slate-600">{{ log.odometer or '—' }}</td>
             <td class="px-4 py-3 text-right space-x-2">
-              <a href="{{ url_for('main.fuel_edit', fid=log.id) }}" class="text-indigo-600 hover:underline">Edit</a>
+              <a href="{{ url_for('main.fuel_edit', fid=log.id) }}" class="text-blue-800 hover:underline">Edit</a>
               <form action="{{ url_for('main.fuel_delete', fid=log.id) }}" method="post" class="inline" onsubmit="return confirm('Delete this entry?');">
                 <button type="submit" class="text-red-600 hover:underline">Delete</button>
               </form>

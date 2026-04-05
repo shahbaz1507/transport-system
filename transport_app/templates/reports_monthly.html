@@ -19,7 +19,7 @@
         <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
         {% endfor %}
       </select>
-      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Apply</button>
+      <button type="submit" class="rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900">Apply</button>
     </form>
   </div>
 
@@ -61,7 +61,7 @@
     </dl>
   </div>
   <p class="text-sm text-slate-600">
-    <a href="{{ url_for('main.reports_vehicles', year=year, month=month) }}" class="text-indigo-600 font-medium hover:underline">View per-vehicle profit analysis →</a>
+    <a href="{{ url_for('main.reports_vehicles', year=year, month=month) }}" class="text-blue-800 font-medium hover:underline">View per-vehicle profit analysis →</a>
   </p>
 </div>
 {% endblock %}

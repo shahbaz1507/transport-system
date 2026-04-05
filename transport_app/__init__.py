@@ -21,10 +21,17 @@ def create_app():
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["COMPANY_NAME"] = os.environ.get("COMPANY_NAME", "Khan Group of Transports")
+    app.config["COMPANY_SLOGAN"] = os.environ.get(
+        "COMPANY_SLOGAN",
+        "Reliable Staff Transport, On Time Every Time",
+    )
 
     @app.context_processor
     def inject_company():
-        return {"company_name": app.config["COMPANY_NAME"]}
+        return {
+            "company_name": app.config["COMPANY_NAME"],
+            "company_slogan": app.config["COMPANY_SLOGAN"],
+        }
 
     db.init_app(app)
 
@@ -32,6 +39,7 @@ def create_app():
 
     with app.app_context():
         db.create_all()
+        models.migrate_sqlite_schema()
         models.ensure_default_admin()
 
     from transport_app import views

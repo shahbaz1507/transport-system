@@ -1,4 +1,6 @@
 from datetime import datetime
+
+from sqlalchemy import text
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from transport_app import db
@@ -26,6 +28,7 @@ class Driver(db.Model):
     phone = db.Column(db.String(40))
     email = db.Column(db.String(120))
     license_number = db.Column(db.String(80))
+    cnic = db.Column(db.String(20))
     address = db.Column(db.Text)
     notes = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -51,6 +54,7 @@ class Vehicle(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     registration_number = db.Column(db.String(40), unique=True, nullable=False)
     make_model = db.Column(db.String(120))
+    color = db.Column(db.String(40))
     year = db.Column(db.Integer)
     driver_id = db.Column(db.Integer, db.ForeignKey("drivers.id"))
     route_id = db.Column(db.Integer, db.ForeignKey("company_routes.id"))
@@ -106,6 +110,19 @@ class FinanceEntry(db.Model):
     amount = db.Column(db.Numeric(12, 2), nullable=False, default=0)
     description = db.Column(db.String(255))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+def migrate_sqlite_schema() -> None:
+    """Add new columns on existing SQLite databases without dropping tables or data."""
+    if db.engine.dialect.name != "sqlite":
+        return
+    with db.engine.begin() as conn:
+        rows = conn.execute(text("PRAGMA table_info(drivers)")).fetchall()
+        if rows and not any(r[1] == "cnic" for r in rows):
+            conn.execute(text("ALTER TABLE drivers ADD COLUMN cnic VARCHAR(20)"))
+        rows = conn.execute(text("PRAGMA table_info(vehicles)")).fetchall()
+        if rows and not any(r[1] == "color" for r in rows):
+            conn.execute(text("ALTER TABLE vehicles ADD COLUMN color VARCHAR(40)"))
 
 
 def ensure_default_admin():

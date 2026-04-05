@@ -5,7 +5,7 @@
 <div class="max-w-6xl mx-auto">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
     <h1 class="text-2xl font-bold text-slate-900">Routes &amp; companies</h1>
-    <a href="{{ url_for('main.company_route_new') }}" class="inline-flex justify-center rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Add route</a>
+    <a href="{{ url_for('main.company_route_new') }}" class="inline-flex justify-center rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900">Add route</a>
   </div>
   <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
     <div class="overflow-x-auto">
@@ -25,7 +25,7 @@
             <td class="px-4 py-3 text-slate-600 max-w-xs truncate">{{ r.route_details or '—' }}</td>
             <td class="px-4 py-3 text-slate-900">{{ money(r.monthly_contract_amount) }}</td>
             <td class="px-4 py-3 text-right space-x-2">
-              <a href="{{ url_for('main.company_route_edit', rid=r.id) }}" class="text-indigo-600 hover:underline">Edit</a>
+              <a href="{{ url_for('main.company_route_edit', rid=r.id) }}" class="text-blue-800 hover:underline">Edit</a>
               <form action="{{ url_for('main.company_route_delete', rid=r.id) }}" method="post" class="inline" onsubmit="return confirm('Delete this route? Vehicles will be unlinked.');">
                 <button type="submit" class="text-red-600 hover:underline">Delete</button>
               </form>

@@ -18,42 +18,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="h-full bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="h-full bg-gray-100 text-gray-800 font-sans antialiased">
   {% if session.get('admin_id') %}
   <div class="min-h-full flex flex-col md:flex-row">
-    <!-- Mobile header -->
-    <header class="md:hidden flex items-center justify-between bg-indigo-700 text-white px-4 py-3 shadow">
-      <span class="font-semibold text-sm leading-tight pr-2">{{ company_name }}</span>
-      <button type="button" id="navToggle" class="rounded-lg p-2 hover:bg-indigo-600" aria-label="Menu">
+    <header class="md:hidden flex items-center justify-between bg-blue-950 text-white px-4 py-3.5 shadow-md border-b border-blue-900">
+      <div class="min-w-0 pr-2">
+        <span class="font-semibold text-sm leading-snug block truncate">{{ company_name }}</span>
+        <span class="text-[11px] text-blue-200/90 leading-tight block mt-0.5 line-clamp-2">{{ company_slogan }}</span>
+      </div>
+      <button type="button" id="navToggle" class="rounded-lg p-2 shrink-0 hover:bg-blue-900" aria-label="Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </header>
 
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-indigo-900 text-indigo-100 transform -translate-x-full transition-transform duration-200 ease-out md:translate-x-0 md:static md:flex-shrink-0 min-h-screen flex flex-col">
-      <div class="p-6 border-b border-indigo-800 hidden md:block flex-shrink-0">
-        <p class="font-bold text-white text-base leading-snug">{{ company_name }}</p>
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-blue-950 text-blue-100 transform -translate-x-full transition-transform duration-200 ease-out md:translate-x-0 md:static md:flex-shrink-0 min-h-screen flex flex-col border-r border-blue-900 shadow-xl">
+      <div class="p-6 border-b border-blue-900/80 hidden md:block flex-shrink-0">
+        <p class="font-bold text-white text-[15px] leading-snug">{{ company_name }}</p>
+        <p class="text-xs text-blue-200/90 mt-2 leading-relaxed">{{ company_slogan }}</p>
       </div>
-      <nav class="p-4 space-y-1 text-sm font-medium overflow-y-auto flex-1 min-h-0">
-        <a href="{{ url_for('main.dashboard') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint == 'main.dashboard' %}bg-indigo-800 text-white{% endif %}">Dashboard</a>
-        <a href="{{ url_for('main.vehicles_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint in ['main.vehicles_list','main.vehicle_new','main.vehicle_edit'] %}bg-indigo-800 text-white{% endif %}">Vehicles</a>
-        <a href="{{ url_for('main.drivers_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint in ['main.drivers_list','main.driver_new','main.driver_edit'] %}bg-indigo-800 text-white{% endif %}">Drivers</a>
-        <a href="{{ url_for('main.company_routes_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'company_route' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Routes &amp; companies</a>
-        <a href="{{ url_for('main.fuel_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'fuel' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Fuel logs</a>
-        <a href="{{ url_for('main.maintenance_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'maintenance' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Maintenance</a>
-        <a href="{{ url_for('main.finance_page') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint == 'main.finance_page' %}bg-indigo-800 text-white{% endif %}">Finance</a>
-        <a href="{{ url_for('main.reports_monthly') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'reports_' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Reports</a>
+      <nav class="px-3 py-4 space-y-0.5 text-sm font-medium overflow-y-auto flex-1 min-h-0">
+        <a href="{{ url_for('main.dashboard') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if request.endpoint == 'main.dashboard' %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Dashboard</a>
+        <a href="{{ url_for('main.vehicles_list') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if request.endpoint in ['main.vehicles_list','main.vehicle_new','main.vehicle_edit'] %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Vehicles</a>
+        <a href="{{ url_for('main.drivers_list') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if request.endpoint in ['main.drivers_list','main.driver_new','main.driver_edit'] %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Drivers</a>
+        <a href="{{ url_for('main.company_routes_list') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if 'company_route' in (request.endpoint or '') %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Routes &amp; companies</a>
+        <a href="{{ url_for('main.fuel_list') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if 'fuel' in (request.endpoint or '') %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Fuel logs</a>
+        <a href="{{ url_for('main.maintenance_list') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if 'maintenance' in (request.endpoint or '') %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Maintenance</a>
+        <a href="{{ url_for('main.finance_page') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if request.endpoint == 'main.finance_page' %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Finance</a>
+        <a href="{{ url_for('main.reports_monthly') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if 'reports_' in (request.endpoint or '') %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Reports</a>
+        <a href="{{ url_for('main.admin_settings') }}" class="block rounded-lg px-3 py-2.5 hover:bg-blue-900/70 {% if request.endpoint == 'main.admin_settings' %}bg-blue-800 text-white shadow-sm{% else %}text-blue-100{% endif %}">Admin settings</a>
       </nav>
-      <div class="p-4 border-t border-indigo-800 bg-indigo-950 flex-shrink-0 mt-auto">
-        <p class="text-xs text-indigo-400 truncate">{{ session.get('admin_username','') }}</p>
-        <a href="{{ url_for('main.logout') }}" class="mt-2 inline-block text-sm text-white underline">Log out</a>
+      <div class="p-4 border-t border-blue-900 bg-[#0a1628] flex-shrink-0 mt-auto">
+        <p class="text-xs text-blue-300/80 truncate">{{ session.get('admin_username','') }}</p>
+        <a href="{{ url_for('main.logout') }}" class="mt-2 inline-block text-sm text-white font-medium hover:text-blue-200">Log out</a>
       </div>
     </aside>
-    <div id="backdrop" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
+    <div id="backdrop" class="fixed inset-0 bg-slate-900/50 z-30 hidden md:hidden"></div>
 
-    <main class="flex-1 min-w-0 p-4 sm:p-6 md:p-8 pb-24 md:pb-8">
+    <main class="flex-1 min-w-0 p-5 sm:p-7 md:p-10 pb-28 md:pb-10 max-w-[1600px] w-full mx-auto">
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-          <div class="mb-6 space-y-2">
+          <div class="mb-8 space-y-2">
             {% for category, message in messages %}
               <div class="rounded-lg px-4 py-3 text-sm {% if category == 'error' %}bg-red-50 text-red-800 border border-red-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
                 {{ message }}

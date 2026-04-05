@@ -7,7 +7,7 @@
     <h1 class="text-2xl font-bold text-slate-900">Maintenance</h1>
     <div class="flex flex-wrap gap-2">
       <a href="{{ url_for('main.maintenance_monthly') }}" class="inline-flex justify-center rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Monthly summary</a>
-      <a href="{{ url_for('main.maintenance_new') }}" class="inline-flex justify-center rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Add maintenance</a>
+      <a href="{{ url_for('main.maintenance_new') }}" class="inline-flex justify-center rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900">Add maintenance</a>
     </div>
   </div>
   <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -32,7 +32,7 @@
             <td class="px-4 py-3 text-slate-600 max-w-xs truncate">{{ log.description or '—' }}</td>
             <td class="px-4 py-3 text-slate-600">{{ log.vendor or '—' }}</td>
             <td class="px-4 py-3 text-right space-x-2">
-              <a href="{{ url_for('main.maintenance_edit', mid=log.id) }}" class="text-indigo-600 hover:underline">Edit</a>
+              <a href="{{ url_for('main.maintenance_edit', mid=log.id) }}" class="text-blue-800 hover:underline">Edit</a>
               <form action="{{ url_for('main.maintenance_delete', mid=log.id) }}" method="post" class="inline" onsubmit="return confirm('Delete this entry?');">
                 <button type="submit" class="text-red-600 hover:underline">Delete</button>
               </form>

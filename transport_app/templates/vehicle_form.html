@@ -2,26 +2,32 @@
 {% block title %}{% if vehicle %}Edit{% else %}New{% endif %} vehicle — {{ company_name }}{% endblock %}
 {% block content %}
 <div class="max-w-xl mx-auto">
-  <h1 class="text-2xl font-bold text-slate-900 mb-6">{% if vehicle %}Edit vehicle{% else %}New vehicle{% endif %}</h1>
-  <form method="post" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+  <h1 class="text-2xl font-bold text-gray-900 mb-2 tracking-tight">{% if vehicle %}Edit vehicle{% else %}New vehicle{% endif %}</h1>
+  <p class="text-gray-600 text-sm mb-8">Registration, appearance, and assignments.</p>
+  <form method="post" class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 sm:p-8 space-y-5">
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Registration number *</label>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Registration number *</label>
       <input type="text" name="registration_number" required value="{{ vehicle.registration_number if vehicle else '' }}"
-        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
     </div>
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Make / model</label>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Make / model</label>
       <input type="text" name="make_model" value="{{ vehicle.make_model if vehicle else '' }}"
-        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
     </div>
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Year</label>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Color</label>
+      <input type="text" name="color" value="{{ vehicle.color if vehicle and vehicle.color else '' }}" placeholder="e.g. White, Silver"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Year</label>
       <input type="number" name="year" min="1980" max="2035" value="{{ vehicle.year if vehicle and vehicle.year else '' }}"
-        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
     </div>
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Driver</label>
-      <select name="driver_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Driver</label>
+      <select name="driver_id" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
         <option value="">— None —</option>
         {% for d in drivers %}
         <option value="{{ d.id }}" {% if vehicle and vehicle.driver_id == d.id %}selected{% endif %}>{{ d.full_name }}</option>
@@ -29,8 +35,8 @@
       </select>
     </div>
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Route / company</label>
-      <select name="route_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Route / company</label>
+      <select name="route_id" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
         <option value="">— None —</option>
         {% for r in routes %}
         <option value="{{ r.id }}" {% if vehicle and vehicle.route_id == r.id %}selected{% endif %}>{{ r.company_name }}</option>
@@ -38,19 +44,19 @@
       </select>
     </div>
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
-      <select name="status" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Status</label>
+      <select name="status" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
         <option value="active" {% if not vehicle or vehicle.status == 'active' %}selected{% endif %}>Active</option>
         <option value="inactive" {% if vehicle and vehicle.status == 'inactive' %}selected{% endif %}>Inactive</option>
       </select>
     </div>
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
-      <textarea name="notes" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ vehicle.notes if vehicle else '' }}</textarea>
+      <label class="block text-sm font-medium text-gray-700 mb-1.5">Notes</label>
+      <textarea name="notes" rows="3" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600">{{ vehicle.notes if vehicle else '' }}</textarea>
     </div>
-    <div class="flex gap-3 pt-2">
-      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Save</button>
-      <a href="{{ url_for('main.vehicles_list') }}" class="rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Cancel</a>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <button type="submit" class="rounded-lg bg-blue-800 text-white text-sm font-medium px-5 py-2.5 hover:bg-blue-900 shadow-sm">Save</button>
+      <a href="{{ url_for('main.vehicles_list') }}" class="rounded-lg border border-gray-300 text-sm font-medium px-5 py-2.5 text-gray-700 hover:bg-gray-50">Cancel</a>
     </div>
   </form>
 </div>

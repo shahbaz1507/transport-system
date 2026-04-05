@@ -5,7 +5,7 @@
   <h1 class="text-2xl font-bold text-slate-900 mb-6">{% if log %}Edit fuel entry{% else %}Record fuel{% endif %}</h1>
   {% if not vehicles %}
   <p class="rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-sm px-4 py-3 mb-4">Add a vehicle first before recording fuel.</p>
-  <a href="{{ url_for('main.vehicle_new') }}" class="text-indigo-600 font-medium hover:underline">Add vehicle</a>
+  <a href="{{ url_for('main.vehicle_new') }}" class="text-blue-800 font-medium hover:underline">Add vehicle</a>
   {% else %}
   <form method="post" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
     <div>
@@ -43,7 +43,7 @@
       <textarea name="notes" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ log.notes if log else '' }}</textarea>
     </div>
     <div class="flex gap-3 pt-2">
-      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Save</button>
+      <button type="submit" class="rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900">Save</button>
       <a href="{{ url_for('main.fuel_list') }}" class="rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Cancel</a>
     </div>
   </form>

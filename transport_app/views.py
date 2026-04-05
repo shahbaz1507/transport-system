@@ -130,6 +130,64 @@ def logout():
     return redirect(url_for("main.login"))
 
 
+@bp.route("/settings", methods=["GET", "POST"])
+@login_required
+def admin_settings():
+    user = AdminUser.query.get_or_404(session["admin_id"])
+    if request.method == "POST":
+        current_pw = request.form.get("current_password") or ""
+        if not user.check_password(current_pw):
+            flash("Current password is incorrect.", "error")
+            return render_template("admin_settings.html", user=user)
+
+        new_username = (request.form.get("new_username") or "").strip()
+        new_password = request.form.get("new_password") or ""
+        new_password_confirm = request.form.get("new_password_confirm") or ""
+
+        username_changed = bool(new_username and new_username != user.username)
+        password_changed = bool(new_password)
+
+        if not username_changed and not password_changed:
+            flash(
+                "Enter a new username and/or new password to save changes.",
+                "error",
+            )
+            return render_template("admin_settings.html", user=user)
+
+        if username_changed:
+            taken = AdminUser.query.filter(
+                AdminUser.username == new_username,
+                AdminUser.id != user.id,
+            ).first()
+            if taken:
+                flash("That username is already in use.", "error")
+                return render_template("admin_settings.html", user=user)
+
+        if password_changed:
+            if len(new_password) < 8:
+                flash("New password must be at least 8 characters.", "error")
+                return render_template("admin_settings.html", user=user)
+            if new_password != new_password_confirm:
+                flash("New passwords do not match.", "error")
+                return render_template("admin_settings.html", user=user)
+
+        if username_changed:
+            user.username = new_username
+            session["admin_username"] = new_username
+        if password_changed:
+            user.set_password(new_password)
+
+        try:
+            db.session.commit()
+            flash("Account settings saved.", "success")
+        except Exception:
+            db.session.rollback()
+            flash("Could not save. The username may already exist.", "error")
+        return redirect(url_for("main.admin_settings"))
+
+    return render_template("admin_settings.html", user=user)
+
+
 @bp.route("/")
 @login_required
 def dashboard():
@@ -179,6 +237,7 @@ def vehicle_new():
         v = Vehicle(
             registration_number=(request.form.get("registration_number") or "").strip(),
             make_model=(request.form.get("make_model") or "").strip() or None,
+            color=(request.form.get("color") or "").strip() or None,
             year=int(request.form["year"]) if request.form.get("year") else None,
             driver_id=int(request.form["driver_id"]) if request.form.get("driver_id") else None,
             route_id=int(request.form["route_id"]) if request.form.get("route_id") else None,
@@ -208,6 +267,7 @@ def vehicle_edit(vid):
     if request.method == "POST":
         v.registration_number = (request.form.get("registration_number") or "").strip()
         v.make_model = (request.form.get("make_model") or "").strip() or None
+        v.color = (request.form.get("color") or "").strip() or None
         v.year = int(request.form["year"]) if request.form.get("year") else None
         v.driver_id = int(request.form["driver_id"]) if request.form.get("driver_id") else None
         v.route_id = int(request.form["route_id"]) if request.form.get("route_id") else None
@@ -256,6 +316,7 @@ def driver_new():
             phone=(request.form.get("phone") or "").strip() or None,
             email=(request.form.get("email") or "").strip() or None,
             license_number=(request.form.get("license_number") or "").strip() or None,
+            cnic=(request.form.get("cnic") or "").strip() or None,
             address=(request.form.get("address") or "").strip() or None,
             notes=(request.form.get("notes") or "").strip() or None,
         )
@@ -285,6 +346,7 @@ def driver_edit(did):
         d.phone = (request.form.get("phone") or "").strip() or None
         d.email = (request.form.get("email") or "").strip() or None
         d.license_number = (request.form.get("license_number") or "").strip() or None
+        d.cnic = (request.form.get("cnic") or "").strip() or None
         d.address = (request.form.get("address") or "").strip() or None
         d.notes = (request.form.get("notes") or "").strip() or None
         if not d.full_name:
