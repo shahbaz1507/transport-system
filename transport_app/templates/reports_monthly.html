@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "macros.html" import money %}
+{% block title %}Monthly report — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Monthly report</h1>
+      <p class="text-slate-600 text-sm mt-1">{{ '%04d-%02d'|format(year, month) }}</p>
+    </div>
+    <form method="get" class="flex flex-wrap items-end gap-2">
+      <select name="month" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+        {% for m in range(1, 13) %}
+        <option value="{{ m }}" {% if m == month %}selected{% endif %}>{{ '%02d'|format(m) }}</option>
+        {% endfor %}
+      </select>
+      <select name="year" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+        {% for y in range(2024, 2031) %}
+        <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Apply</button>
+    </form>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8 mb-6">
+    <h2 class="text-lg font-semibold text-slate-900 mb-6">Summary</h2>
+    <dl class="space-y-4 text-sm">
+      <div class="flex justify-between border-b border-slate-100 pb-3">
+        <dt class="text-slate-600">Income from route contracts</dt>
+        <dd class="font-medium">{{ money(route_revenue) }}</dd>
+      </div>
+      <div class="flex justify-between border-b border-slate-100 pb-3">
+        <dt class="text-slate-600">Other income (manual)</dt>
+        <dd class="font-medium">{{ money(finance_income) }}</dd>
+      </div>
+      <div class="flex justify-between border-b border-slate-100 pb-3">
+        <dt class="font-semibold text-slate-900">Total income</dt>
+        <dd class="font-bold text-emerald-700">{{ money(revenue) }}</dd>
+      </div>
+      <div class="flex justify-between border-b border-slate-100 pb-3 pt-2">
+        <dt class="text-slate-600">Fuel</dt>
+        <dd class="font-medium">{{ money(fuel) }}</dd>
+      </div>
+      <div class="flex justify-between border-b border-slate-100 pb-3">
+        <dt class="text-slate-600">Maintenance</dt>
+        <dd class="font-medium">{{ money(maint) }}</dd>
+      </div>
+      <div class="flex justify-between border-b border-slate-100 pb-3">
+        <dt class="text-slate-600">Other expenses (manual)</dt>
+        <dd class="font-medium">{{ money(finance_expense) }}</dd>
+      </div>
+      <div class="flex justify-between pt-2">
+        <dt class="font-semibold text-slate-900">Total expenses</dt>
+        <dd class="font-bold text-amber-700">{{ money(expenses) }}</dd>
+      </div>
+      <div class="flex justify-between text-lg pt-4 border-t border-slate-200">
+        <dt class="font-bold text-slate-900">Net profit / loss</dt>
+        <dd class="font-bold {% if profit >= 0 %}text-emerald-700{% else %}text-red-700{% endif %}">{{ money(profit) }}</dd>
+      </div>
+    </dl>
+  </div>
+  <p class="text-sm text-slate-600">
+    <a href="{{ url_for('main.reports_vehicles', year=year, month=month) }}" class="text-indigo-600 font-medium hover:underline">View per-vehicle profit analysis →</a>
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "macros.html" import money %}
+{% block title %}Dashboard — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Dashboard</h1>
+      <p class="text-slate-600 text-sm mt-1">Overview for the selected month</p>
+    </div>
+    <form method="get" class="flex flex-wrap items-end gap-2">
+      <div>
+        <label class="block text-xs font-medium text-slate-500 mb-1">Month</label>
+        <select name="month" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+          {% for m in range(1, 13) %}
+          <option value="{{ m }}" {% if m == month %}selected{% endif %}>{{ '%02d'|format(m) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-500 mb-1">Year</label>
+        <select name="year" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+          {% for y in range(2024, 2031) %}
+          <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Apply</button>
+    </form>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Total vehicles</p>
+      <p class="text-2xl font-bold text-slate-900 mt-1">{{ total_vehicles }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Total drivers</p>
+      <p class="text-2xl font-bold text-slate-900 mt-1">{{ total_drivers }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Monthly revenue</p>
+      <p class="text-2xl font-bold text-emerald-700 mt-1">{{ money(revenue) }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Monthly expenses</p>
+      <p class="text-2xl font-bold text-amber-700 mt-1">{{ money(expenses) }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h2 class="font-semibold text-slate-900 mb-4">Profit &amp; loss</h2>
+      <dl class="space-y-3 text-sm">
+        <div class="flex justify-between"><dt class="text-slate-600">Revenue (contracts + other income)</dt><dd class="font-medium">{{ money(revenue) }}</dd></div>
+        <div class="flex justify-between"><dt class="text-slate-600">Fuel</dt><dd class="font-medium">{{ money(fuel_total) }}</dd></div>
+        <div class="flex justify-between"><dt class="text-slate-600">Maintenance</dt><dd class="font-medium">{{ money(maint_total) }}</dd></div>
+        <div class="flex justify-between"><dt class="text-slate-600">Other expenses (finance)</dt><dd class="font-medium">{{ money(finance_expense) }}</dd></div>
+        <div class="border-t border-slate-200 pt-3 flex justify-between text-base">
+          <dt class="font-semibold text-slate-900">Net result</dt>
+          <dd class="font-bold {% if profit >= 0 %}text-emerald-700{% else %}text-red-700{% endif %}">{{ money(profit) }}</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="bg-indigo-50 rounded-xl border border-indigo-100 p-6">
+      <h2 class="font-semibold text-indigo-900 mb-2">Quick tips</h2>
+      <ul class="text-sm text-indigo-800 space-y-2 list-disc list-inside">
+        <li>Set up <strong>Routes &amp; companies</strong> with monthly contract amounts.</li>
+        <li>Link each <strong>vehicle</strong> to a route and driver.</li>
+        <li>Record <strong>fuel</strong> and <strong>maintenance</strong> to track expenses.</li>
+        <li>Use <strong>Finance</strong> for extra income or costs not tied to a vehicle.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

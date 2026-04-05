@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "macros.html" import money %}
+{% block title %}Finance — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Finance</h1>
+      <p class="text-slate-600 text-sm mt-1">Income, expenses, and profit for the selected month</p>
+    </div>
+    <form method="get" class="flex flex-wrap items-end gap-2">
+      <div>
+        <label class="block text-xs font-medium text-slate-500 mb-1">Month</label>
+        <select name="month" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+          {% for m in range(1, 13) %}
+          <option value="{{ m }}" {% if m == month %}selected{% endif %}>{{ '%02d'|format(m) }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-500 mb-1">Year</label>
+        <select name="year" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+          {% for y in range(2024, 2031) %}
+          <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Apply</button>
+    </form>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Total income</p>
+      <p class="text-xl font-bold text-emerald-700 mt-1">{{ money(revenue) }}</p>
+      <p class="text-xs text-slate-500 mt-2">Route contracts {{ money(route_revenue) }} + other {{ money(finance_income) }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Total expenses</p>
+      <p class="text-xl font-bold text-amber-700 mt-1">{{ money(expenses) }}</p>
+      <p class="text-xs text-slate-500 mt-2">Fuel {{ money(fuel) }} + maint. {{ money(maint) }} + other {{ money(finance_expense) }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+      <p class="text-sm text-slate-500">Profit / loss</p>
+      <p class="text-xl font-bold mt-1 {% if profit >= 0 %}text-emerald-700{% else %}text-red-700{% endif %}">{{ money(profit) }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <h2 class="font-semibold text-slate-900 mb-4">Add other income or expense</h2>
+      <p class="text-sm text-slate-600 mb-4">Use this for items not tied to fuel or maintenance (e.g. insurance, fines, extra income).</p>
+      <form action="{{ url_for('main.finance_entry_add') }}" method="post" class="space-y-3">
+        <input type="hidden" name="year" value="{{ year }}">
+        <input type="hidden" name="month" value="{{ month }}">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Date</label>
+          <input type="date" name="entry_date" required value="{{ '%04d-%02d-01'|format(year, month) }}"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Type</label>
+          <select name="entry_type" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Amount</label>
+          <input type="number" name="amount" step="0.01" min="0" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Description</label>
+          <input type="text" name="description" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        </div>
+        <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Add entry</button>
+      </form>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <h2 class="font-semibold text-slate-900 p-6 pb-0">Manual entries this month</h2>
+      <div class="overflow-x-auto mt-4">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-left">
+            <tr>
+              <th class="px-4 py-2 font-medium">Date</th>
+              <th class="px-4 py-2 font-medium">Type</th>
+              <th class="px-4 py-2 font-medium">Amount</th>
+              <th class="px-4 py-2 font-medium">Description</th>
+              <th class="px-4 py-2"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for e in entries %}
+            <tr>
+              <td class="px-4 py-2">{{ e.entry_date.strftime('%Y-%m-%d') }}</td>
+              <td class="px-4 py-2 capitalize">{{ e.entry_type }}</td>
+              <td class="px-4 py-2">{{ money(e.amount) }}</td>
+              <td class="px-4 py-2 text-slate-600">{{ e.description or '—' }}</td>
+              <td class="px-4 py-2">
+                <form action="{{ url_for('main.finance_entry_delete', eid=e.id) }}" method="post" onsubmit="return confirm('Delete?');">
+                  <button type="submit" class="text-red-600 text-xs hover:underline">Remove</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">No manual entries.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

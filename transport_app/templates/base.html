@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ company_name }}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="h-full bg-slate-50 text-slate-800 font-sans antialiased">
+  {% if session.get('admin_id') %}
+  <div class="min-h-full flex flex-col md:flex-row">
+    <!-- Mobile header -->
+    <header class="md:hidden flex items-center justify-between bg-indigo-700 text-white px-4 py-3 shadow">
+      <span class="font-semibold text-sm leading-tight pr-2">{{ company_name }}</span>
+      <button type="button" id="navToggle" class="rounded-lg p-2 hover:bg-indigo-600" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </header>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-indigo-900 text-indigo-100 transform -translate-x-full transition-transform duration-200 ease-out md:translate-x-0 md:static md:flex-shrink-0 min-h-screen flex flex-col">
+      <div class="p-6 border-b border-indigo-800 hidden md:block flex-shrink-0">
+        <p class="font-bold text-white text-base leading-snug">{{ company_name }}</p>
+      </div>
+      <nav class="p-4 space-y-1 text-sm font-medium overflow-y-auto flex-1 min-h-0">
+        <a href="{{ url_for('main.dashboard') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint == 'main.dashboard' %}bg-indigo-800 text-white{% endif %}">Dashboard</a>
+        <a href="{{ url_for('main.vehicles_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint in ['main.vehicles_list','main.vehicle_new','main.vehicle_edit'] %}bg-indigo-800 text-white{% endif %}">Vehicles</a>
+        <a href="{{ url_for('main.drivers_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint in ['main.drivers_list','main.driver_new','main.driver_edit'] %}bg-indigo-800 text-white{% endif %}">Drivers</a>
+        <a href="{{ url_for('main.company_routes_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'company_route' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Routes &amp; companies</a>
+        <a href="{{ url_for('main.fuel_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'fuel' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Fuel logs</a>
+        <a href="{{ url_for('main.maintenance_list') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'maintenance' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Maintenance</a>
+        <a href="{{ url_for('main.finance_page') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if request.endpoint == 'main.finance_page' %}bg-indigo-800 text-white{% endif %}">Finance</a>
+        <a href="{{ url_for('main.reports_monthly') }}" class="block rounded-lg px-3 py-2 hover:bg-indigo-800 {% if 'reports_' in (request.endpoint or '') %}bg-indigo-800 text-white{% endif %}">Reports</a>
+      </nav>
+      <div class="p-4 border-t border-indigo-800 bg-indigo-950 flex-shrink-0 mt-auto">
+        <p class="text-xs text-indigo-400 truncate">{{ session.get('admin_username','') }}</p>
+        <a href="{{ url_for('main.logout') }}" class="mt-2 inline-block text-sm text-white underline">Log out</a>
+      </div>
+    </aside>
+    <div id="backdrop" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
+
+    <main class="flex-1 min-w-0 p-4 sm:p-6 md:p-8 pb-24 md:pb-8">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="mb-6 space-y-2">
+            {% for category, message in messages %}
+              <div class="rounded-lg px-4 py-3 text-sm {% if category == 'error' %}bg-red-50 text-red-800 border border-red-200{% else %}bg-emerald-50 text-emerald-800 border border-emerald-200{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script>
+    (function() {
+      var sidebar = document.getElementById('sidebar');
+      var toggle = document.getElementById('navToggle');
+      var backdrop = document.getElementById('backdrop');
+      function openNav() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeNav() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (toggle && sidebar && backdrop) {
+        toggle.addEventListener('click', function() {
+          if (sidebar.classList.contains('-translate-x-full')) openNav(); else closeNav();
+        });
+        backdrop.addEventListener('click', closeNav);
+      }
+    })();
+  </script>
+  {% else %}
+  {% block body_simple %}{% endblock %}
+  {% endif %}
+</body>
+</html>

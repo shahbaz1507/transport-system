@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{% if vehicle %}Edit{% else %}New{% endif %} vehicle — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold text-slate-900 mb-6">{% if vehicle %}Edit vehicle{% else %}New vehicle{% endif %}</h1>
+  <form method="post" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Registration number *</label>
+      <input type="text" name="registration_number" required value="{{ vehicle.registration_number if vehicle else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Make / model</label>
+      <input type="text" name="make_model" value="{{ vehicle.make_model if vehicle else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Year</label>
+      <input type="number" name="year" min="1980" max="2035" value="{{ vehicle.year if vehicle and vehicle.year else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Driver</label>
+      <select name="driver_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <option value="">— None —</option>
+        {% for d in drivers %}
+        <option value="{{ d.id }}" {% if vehicle and vehicle.driver_id == d.id %}selected{% endif %}>{{ d.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Route / company</label>
+      <select name="route_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <option value="">— None —</option>
+        {% for r in routes %}
+        <option value="{{ r.id }}" {% if vehicle and vehicle.route_id == r.id %}selected{% endif %}>{{ r.company_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+      <select name="status" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <option value="active" {% if not vehicle or vehicle.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if vehicle and vehicle.status == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+      <textarea name="notes" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ vehicle.notes if vehicle else '' }}</textarea>
+    </div>
+    <div class="flex gap-3 pt-2">
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Save</button>
+      <a href="{{ url_for('main.vehicles_list') }}" class="rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

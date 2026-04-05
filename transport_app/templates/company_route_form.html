@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{% if route %}Edit{% else %}New{% endif %} route — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold text-slate-900 mb-6">{% if route %}Edit route / company{% else %}New route / company{% endif %}</h1>
+  <form method="post" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Company name *</label>
+      <input type="text" name="company_name" required value="{{ route.company_name if route else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Route details</label>
+      <textarea name="route_details" rows="4" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Stops, distance, schedule…">{{ route.route_details if route else '' }}</textarea>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Monthly contract amount</label>
+      <input type="number" name="monthly_contract_amount" step="0.01" min="0" value="{{ route.monthly_contract_amount if route else '0' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      <p class="text-xs text-slate-500 mt-1">Counted as monthly revenue for each vehicle assigned to this route.</p>
+    </div>
+    <div class="flex gap-3 pt-2">
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Save</button>
+      <a href="{{ url_for('main.company_routes_list') }}" class="rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

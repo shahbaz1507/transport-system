@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "macros.html" import money %}
+{% block title %}Vehicle profit — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Per-vehicle profit</h1>
+      <p class="text-slate-600 text-sm mt-1">Route contract as revenue, minus fuel and maintenance for {{ '%04d-%02d'|format(year, month) }}</p>
+    </div>
+    <form method="get" class="flex flex-wrap items-end gap-2">
+      <select name="month" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+        {% for m in range(1, 13) %}
+        <option value="{{ m }}" {% if m == month %}selected{% endif %}>{{ '%02d'|format(m) }}</option>
+        {% endfor %}
+      </select>
+      <select name="year" class="rounded-lg border border-slate-300 text-sm py-2 px-3">
+        {% for y in range(2024, 2031) %}
+        <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Apply</button>
+    </form>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-slate-600 text-left">
+          <tr>
+            <th class="px-4 py-3 font-medium">Vehicle</th>
+            <th class="px-4 py-3 font-medium">Route revenue</th>
+            <th class="px-4 py-3 font-medium">Fuel</th>
+            <th class="px-4 py-3 font-medium">Maintenance</th>
+            <th class="px-4 py-3 font-medium">Net</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for row in analysis %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3">
+              <span class="font-medium text-slate-900">{{ row.vehicle.registration_number }}</span>
+              {% if row.vehicle.make_model %}<span class="text-slate-500 text-xs block">{{ row.vehicle.make_model }}</span>{% endif %}
+            </td>
+            <td class="px-4 py-3">{{ money(row.revenue) }}</td>
+            <td class="px-4 py-3">{{ money(row.fuel) }}</td>
+            <td class="px-4 py-3">{{ money(row.maintenance) }}</td>
+            <td class="px-4 py-3 font-semibold {% if row.profit >= 0 %}text-emerald-700{% else %}text-red-700{% endif %}">{{ money(row.profit) }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No vehicles defined.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="mt-6 text-sm">
+    <a href="{{ url_for('main.reports_monthly', year=year, month=month) }}" class="text-indigo-600 hover:underline">← Monthly summary report</a>
+  </p>
+</div>
+{% endblock %}

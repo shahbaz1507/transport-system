@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{% if driver %}Edit{% else %}New{% endif %} driver — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold text-slate-900 mb-6">{% if driver %}Edit driver{% else %}New driver{% endif %}</h1>
+  <form method="post" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Full name *</label>
+      <input type="text" name="full_name" required value="{{ driver.full_name if driver else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Phone</label>
+      <input type="text" name="phone" value="{{ driver.phone if driver else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+      <input type="email" name="email" value="{{ driver.email if driver else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">License number</label>
+      <input type="text" name="license_number" value="{{ driver.license_number if driver else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Address</label>
+      <textarea name="address" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ driver.address if driver else '' }}</textarea>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Assign to vehicle</label>
+      <select name="assign_vehicle_id" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        <option value="">— None —</option>
+        {% for v in vehicles %}
+        <option value="{{ v.id }}" {% if driver and v.driver_id == driver.id %}selected{% endif %}>{{ v.registration_number }}{% if v.make_model %} — {{ v.make_model }}{% endif %}</option>
+        {% endfor %}
+      </select>
+      <p class="text-xs text-slate-500 mt-1">Assigning here sets this driver on the vehicle. You can also assign from the vehicle screen.</p>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+      <textarea name="notes" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ driver.notes if driver else '' }}</textarea>
+    </div>
+    <div class="flex gap-3 pt-2">
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Save</button>
+      <a href="{{ url_for('main.drivers_list') }}" class="rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

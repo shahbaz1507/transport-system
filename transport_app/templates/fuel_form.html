@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{% if log %}Edit{% else %}Record{% endif %} fuel — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <h1 class="text-2xl font-bold text-slate-900 mb-6">{% if log %}Edit fuel entry{% else %}Record fuel{% endif %}</h1>
+  {% if not vehicles %}
+  <p class="rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-sm px-4 py-3 mb-4">Add a vehicle first before recording fuel.</p>
+  <a href="{{ url_for('main.vehicle_new') }}" class="text-indigo-600 font-medium hover:underline">Add vehicle</a>
+  {% else %}
+  <form method="post" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Vehicle *</label>
+      <select name="vehicle_id" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+        {% for v in vehicles %}
+        <option value="{{ v.id }}" {% if log and log.vehicle_id == v.id %}selected{% endif %}>{{ v.registration_number }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Date *</label>
+      <input type="date" name="log_date" required value="{% if log %}{{ log.log_date.strftime('%Y-%m-%d') }}{% else %}{{ default_date }}{% endif %}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Liters</label>
+        <input type="number" name="liters" step="0.01" min="0" value="{{ log.liters if log else '' }}"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Cost</label>
+        <input type="number" name="cost" step="0.01" min="0" value="{{ log.cost if log else '' }}"
+          class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Odometer (optional)</label>
+      <input type="number" name="odometer" min="0" value="{{ log.odometer if log and log.odometer else '' }}"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+      <textarea name="notes" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ log.notes if log else '' }}</textarea>
+    </div>
+    <div class="flex gap-3 pt-2">
+      <button type="submit" class="rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Save</button>
+      <a href="{{ url_for('main.fuel_list') }}" class="rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Cancel</a>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import money %}
+{% block title %}Maintenance — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Maintenance</h1>
+    <div class="flex flex-wrap gap-2">
+      <a href="{{ url_for('main.maintenance_monthly') }}" class="inline-flex justify-center rounded-lg border border-slate-300 text-sm font-medium px-4 py-2 hover:bg-slate-50">Monthly summary</a>
+      <a href="{{ url_for('main.maintenance_new') }}" class="inline-flex justify-center rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Add maintenance</a>
+    </div>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-slate-600 text-left">
+          <tr>
+            <th class="px-4 py-3 font-medium">Date</th>
+            <th class="px-4 py-3 font-medium">Vehicle</th>
+            <th class="px-4 py-3 font-medium">Cost</th>
+            <th class="px-4 py-3 font-medium">Description</th>
+            <th class="px-4 py-3 font-medium">Vendor</th>
+            <th class="px-4 py-3 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for log in logs %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 text-slate-900">{{ log.log_date.strftime('%Y-%m-%d') }}</td>
+            <td class="px-4 py-3 font-medium">{{ log.vehicle.registration_number }}</td>
+            <td class="px-4 py-3">{{ money(log.cost) }}</td>
+            <td class="px-4 py-3 text-slate-600 max-w-xs truncate">{{ log.description or '—' }}</td>
+            <td class="px-4 py-3 text-slate-600">{{ log.vendor or '—' }}</td>
+            <td class="px-4 py-3 text-right space-x-2">
+              <a href="{{ url_for('main.maintenance_edit', mid=log.id) }}" class="text-indigo-600 hover:underline">Edit</a>
+              <form action="{{ url_for('main.maintenance_delete', mid=log.id) }}" method="post" class="inline" onsubmit="return confirm('Delete this entry?');">
+                <button type="submit" class="text-red-600 hover:underline">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">No maintenance entries yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

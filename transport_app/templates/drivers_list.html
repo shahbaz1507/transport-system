@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Drivers — {{ company_name }}{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <h1 class="text-2xl font-bold text-slate-900">Drivers</h1>
+    <a href="{{ url_for('main.driver_new') }}" class="inline-flex justify-center rounded-lg bg-indigo-600 text-white text-sm font-medium px-4 py-2 hover:bg-indigo-700">Add driver</a>
+  </div>
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-slate-600 text-left">
+          <tr>
+            <th class="px-4 py-3 font-medium">Name</th>
+            <th class="px-4 py-3 font-medium">Phone</th>
+            <th class="px-4 py-3 font-medium">License</th>
+            <th class="px-4 py-3 font-medium">Assigned vehicle</th>
+            <th class="px-4 py-3 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for d in drivers %}
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-medium text-slate-900">{{ d.full_name }}</td>
+            <td class="px-4 py-3 text-slate-600">{{ d.phone or '—' }}</td>
+            <td class="px-4 py-3 text-slate-600">{{ d.license_number or '—' }}</td>
+            <td class="px-4 py-3 text-slate-600">{% if d.vehicles %}{% for v in d.vehicles %}{{ v.registration_number }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}—{% endif %}</td>
+            <td class="px-4 py-3 text-right space-x-2">
+              <a href="{{ url_for('main.driver_edit', did=d.id) }}" class="text-indigo-600 hover:underline">Edit</a>
+              <form action="{{ url_for('main.driver_delete', did=d.id) }}" method="post" class="inline" onsubmit="return confirm('Remove this driver?');">
+                <button type="submit" class="text-red-600 hover:underline">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No drivers yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
