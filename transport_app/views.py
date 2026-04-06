@@ -3,12 +3,14 @@ from datetime import date, datetime
 from decimal import Decimal
 from functools import wraps
 
+import os
 from flask import (
     Blueprint,
     flash,
     redirect,
     render_template,
     request,
+    send_file,
     session,
     url_for,
 )
@@ -128,6 +130,24 @@ def login():
 def logout():
     session.clear()
     return redirect(url_for("main.login"))
+
+
+@bp.route("/backup")
+@login_required
+def backup_database():
+    base_dir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+    db_path = os.path.join(base_dir, "instance", "transport.db")
+    if not os.path.exists(db_path):
+        flash("Database file not found.", "error")
+        return redirect(url_for("main.dashboard"))
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    download_name = f"transport_{timestamp}.db"
+    return send_file(
+        db_path,
+        as_attachment=True,
+        download_name=download_name,
+        mimetype="application/x-sqlite3",
+    )
 
 
 @bp.route("/settings", methods=["GET", "POST"])

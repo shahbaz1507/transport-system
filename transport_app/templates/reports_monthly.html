@@ -21,6 +21,10 @@
       </select>
       <button type="submit" class="rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900">Apply</button>
     </form>
+    <a href="{{ url_for('main.backup_database') }}" onclick="alert('Backup download started!'); return true" class="rounded-lg bg-blue-800 text-white text-sm font-medium px-4 py-2 hover:bg-blue-900 flex items-center gap-2" title="Click to download database backup with timestamp">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      Backup Database
+    </a>
   </div>
 
   <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8 mb-6">
